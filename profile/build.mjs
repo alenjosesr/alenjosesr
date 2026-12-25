@@ -305,7 +305,31 @@ ${backdrop(t, W, H, 'f')}
 </svg>`;
 }
 
+
+// ---------- link buttons (icon + label, icons from alenjoses.com) ----------
+const ICONS = JSON.parse(readFileSync(join(here, 'icons.json'), 'utf8'));
+const SYSMONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"; // every monospace font is ~0.6em wide
+function button(t, label, icon, primary = false) {
+  const fs = 12, H = 30, pad = 9, iw = icon ? 14 : 0, gap = icon ? 6 : 0;
+  const W = Math.round(pad + iw + gap + label.length * fs * 0.6 + pad + 2);
+  const fill = primary ? t.accent : t.surface, ink = primary ? t.onAccent : t.ink, iconInk = primary ? t.onAccent : t.accentInk;
+  let glyph = '';
+  if (icon) {
+    const { box, d } = ICONS[icon];
+    glyph = `<svg x="${pad}" y="${(H - iw) / 2}" width="${iw}" height="${iw}" viewBox="${box}"><path fill="${iconInk}" d="${d}"/></svg>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}">
+<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" fill="${fill}" stroke="${primary ? t.accent : t.rule}" stroke-width="1.5"/>
+${glyph}<text x="${pad + iw + gap}" y="${H / 2 + fs * 0.36}" font-family="${SYSMONO}" font-size="${fs}" fill="${ink}">${esc(label)}</text>
+</svg>`;
+}
+const BUTTONS = [
+  ['site', 'alenjoses.com', null, true], ['linkedin', 'LinkedIn', 'linkedin'], ['newsletter', 'Newsletter', 'newsletter'], ['email', 'Email', 'email'],
+  ['github', 'GitHub', 'github'], ['docs', 'Docs', 'docs'], ['pypi', 'PyPI', 'pypi'], ['article', 'Article', 'article'], ['download', 'Download for Mac', 'apple'],
+];
+
 for (const [mode, t] of Object.entries(THEMES)) {
+  for (const [f, label, icon, primary] of BUTTONS) writeFileSync(join(out, `btn-${f}-${mode}.svg`), button(t, label, icon, primary));
   writeFileSync(join(out, `hero-${mode}.svg`), hero(t));
   writeFileSync(join(out, `stats-${mode}.svg`), stats(t));
   writeFileSync(join(out, `section-oss-${mode}.svg`), section(t, 'Open source and projects', 'github.com/alenjosesr'));
@@ -313,4 +337,4 @@ for (const [mode, t] of Object.entries(THEMES)) {
   writeFileSync(join(out, `footer-${mode}.svg`), footer(t));
   for (const c of CARDS) writeFileSync(join(out, `card-${c.file}-${mode}.svg`), card(t, c));
 }
-console.log('wrote', 2 * (5 + CARDS.length), 'SVGs to profile/svg/');
+console.log('wrote', 2 * (5 + CARDS.length + BUTTONS.length), 'SVGs to profile/svg/');
