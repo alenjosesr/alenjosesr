@@ -53,7 +53,7 @@
 </picture>
 
 <!-- FEATURED:START -->
-<a href="https://alenjoses.com/blog/phone-on-your-macs-vpn/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/svg/featured-dark.svg"><img src="profile/svg/featured-light.svg" width="100%" alt="Featured article: Your phone can use your Mac&#x27;s VPN"></picture></a>
+<a href="https://alenjoses.com/blog/phone-on-your-macs-vpn/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/svg/featured-dark.svg?v=49b1d8811b"><img src="profile/svg/featured-light.svg?v=49b1d8811b" width="100%" alt="Featured article: Your phone can use your Mac&#x27;s VPN"></picture></a>
 <!-- FEATURED:END -->
 
 <!-- WRITING:START -->

@@ -11,6 +11,7 @@ Run by .github/workflows/latest-writing.yml once a day. Standard library only.
 from __future__ import annotations
 
 import base64
+import hashlib
 import re
 import sys
 import textwrap
@@ -141,13 +142,16 @@ def main() -> int:
         return 0
     top = found[0]
     image = cover(top["link"])
-    for mode, theme in THEMES.items():
-        (HERE / "svg" / f"featured-{mode}.svg").write_text(featured_svg(top, theme, image), "utf-8")
+    drawn = {mode: featured_svg(top, theme, image) for mode, theme in THEMES.items()}
+    for mode, svg in drawn.items():
+        (HERE / "svg" / f"featured-{mode}.svg").write_text(svg, "utf-8")
+    # A new address whenever the card changes, so GitHub's image cache can't show the old one.
+    v = hashlib.sha256("".join(drawn.values()).encode()).hexdigest()[:10]
 
     featured = (
         f'<a href="{top["link"]}"><picture>'
-        '<source media="(prefers-color-scheme: dark)" srcset="profile/svg/featured-dark.svg">'
-        f'<img src="profile/svg/featured-light.svg" width="100%" alt="Featured article: {escape(top["title"], quote=True)}">'
+        f'<source media="(prefers-color-scheme: dark)" srcset="profile/svg/featured-dark.svg?v={v}">'
+        f'<img src="profile/svg/featured-light.svg?v={v}" width="100%" alt="Featured article: {escape(top["title"], quote=True)}">'
         "</picture></a>"
     )
     listed = "\n".join(
