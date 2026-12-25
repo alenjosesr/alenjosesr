@@ -1,16 +1,20 @@
 """Keeps the Writing section of README.md in step with alenjoses.com.
 
-- Draws profile/svg/featured-{dark,light}.svg from the newest article (like the site's featured card).
+- Draws profile/svg/featured-{dark,light}.svg from the newest article, with its cover image
+  (like the site's featured card).
 - Points the featured link at it, between the FEATURED markers.
 - Lists the next articles between the WRITING markers.
 
 Run by .github/workflows/latest-writing.yml once a day. Standard library only.
 """
 
+from __future__ import annotations
+
 import base64
 import re
 import sys
 import textwrap
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET  # the feed is our own site
 from email.utils import parsedate_to_datetime
@@ -36,9 +40,7 @@ def font(name: str, family: str, weight: int = 400) -> str:
 
 
 def articles() -> list[dict]:
-    request = urllib.request.Request(FEED, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(request, timeout=20) as answer:
-        root = ET.fromstring(answer.read())
+    root = ET.fromstring(fetch(FEED))
     found = []
     for item in root.iter("item"):
         link = (item.findtext("link") or "").strip()
@@ -55,18 +57,53 @@ def articles() -> list[dict]:
     return found
 
 
-def featured_svg(a: dict, t: dict) -> str:
-    W, H = 1000, 236
-    title = textwrap.wrap(a["title"], 34)[:2]
-    desc = textwrap.wrap(a["description"], 64)[:3]
-    title_svg = "".join(f'<text x="28" y="{100 + i * 38}" class="d" font-size="34" fill="{t["ink"]}">{escape(l)}</text>' for i, l in enumerate(title))
-    dy = 100 + len(title) * 38 + 2
+def fetch(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    with urllib.request.urlopen(request, timeout=20) as answer:
+        return answer.read()
+
+
+def cover(link: str) -> str | None:
+    """The article's cover image as a data URI: the page's hero image, else its link-preview image."""
+    try:
+        page = fetch(link).decode("utf-8", "replace")
+        found = re.search(r'<img[^>]*class="hero"[^>]*src="([^"]+)"', page) or re.search(r'property="og:image" content="([^"]+)"', page)
+        if not found:
+            return None
+        url = urllib.parse.urljoin(link, found.group(1))
+        if not url.startswith("https://alenjoses.com/"):
+            return None
+        data = fetch(url)
+        kind = "image/jpeg" if url.lower().endswith((".jpg", ".jpeg")) else "image/webp" if url.lower().endswith(".webp") else "image/png"
+        if len(data) > 600_000:  # keep the profile light
+            return None
+        return f"data:{kind};base64,{base64.b64encode(data).decode()}"
+    except OSError as error:
+        print(f"No cover for {link}: {error}")
+        return None
+
+
+def featured_svg(a: dict, t: dict, image: str | None) -> str:
+    W, H = 1000, 280
+    text_w = 560 if image else 960
+    title = textwrap.wrap(a["title"], 30 if image else 50)[:2]
+    desc = textwrap.wrap(a["description"], 62 if image else 100)[:3]
+    title_svg = "".join(f'<text x="28" y="{98 + i * 38}" class="d" font-size="33" fill="{t["ink"]}">{escape(l)}</text>' for i, l in enumerate(title))
+    dy = 98 + len(title) * 38 + 4
     desc_svg = "".join(f'<text x="28" y="{dy + i * 22}" class="b" font-size="15" fill="{t["muted"]}">{escape(l)}</text>' for i, l in enumerate(desc))
-    tags = "".join(
-        f'<g class="tg tg{i}"><rect x="{W - 214}" y="{66 + i * 40}" width="186" height="30" fill="none" stroke="{t["rule"]}"/>'
-        f'<text x="{W - 200}" y="{86 + i * 40}" class="m" font-size="12.5" fill="{t["accent_ink"]}">#{escape(tag)}</text></g>'
-        for i, tag in enumerate(a["tags"])
-    )
+    x = 28
+    tags = ""
+    for i, tag in enumerate(a["tags"]):
+        w = 26 + len(tag) * 7.6
+        tags += (f'<g class="tg tg{i}"><rect x="{x}" y="{H - 62}" width="{w:.0f}" height="28" fill="none" stroke="{t["rule"]}"/>'
+                 f'<text x="{x + 12}" y="{H - 43}" class="m" font-size="12.5" fill="{t["accent_ink"]}">#{escape(tag)}</text></g>')
+        x += w + 10
+    # 1200x630 covers, shown at 380x200 with a slow drift.
+    ix, iy, iw, ih = W - 408, 60, 380, 200
+    picture = "" if not image else f"""
+<clipPath id="ci"><rect x="{ix}" y="{iy}" width="{iw}" height="{ih}"/></clipPath>
+<g clip-path="url(#ci)"><image class="cover" href="{image}" x="{ix}" y="{iy}" width="{iw}" height="{ih}" preserveAspectRatio="xMidYMid slice"/></g>
+<rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" fill="none" stroke="{t["rule"]}" stroke-width="1.5"/>"""
     label = escape(f'Featured article: {a["title"]}. {a["description"]}', quote=True)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{label}">
 <style>{font("archivo-latin-800-normal.woff2", "Archivo", 800)}
@@ -75,6 +112,7 @@ def featured_svg(a: dict, t: dict) -> str:
 .d{{font-family:'Archivo',Arial,sans-serif;font-weight:800;letter-spacing:-.8px}} .m{{font-family:'JB',ui-monospace,monospace}} .b{{font-family:'Inter',-apple-system,sans-serif}}
 @keyframes up{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}} .in{{animation:up .6s ease-out .2s both}}
 .tg{{animation:up .5s ease-out both}} .tg0{{animation-delay:.5s}} .tg1{{animation-delay:.7s}} .tg2{{animation-delay:.9s}}
+@keyframes drift{{0%,100%{{transform:scale(1)}}50%{{transform:scale(1.06)}}}} .cover{{transform-box:fill-box;transform-origin:center;animation:up .7s ease-out .3s both,drift 14s ease-in-out 1s infinite}}
 @keyframes nudge{{0%,100%{{transform:translateX(0)}}50%{{transform:translateX(6px)}}}} .arrow{{animation:nudge 1.4s ease-in-out infinite}}
 @keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.3}}}} .pulse{{animation:pulse 1.6s ease-in-out infinite}}
 @media (prefers-reduced-motion: reduce){{*{{animation:none!important}}}}</style>
@@ -85,8 +123,9 @@ def featured_svg(a: dict, t: dict) -> str:
 <text x="{W - 24}" y="26" text-anchor="end" class="m" font-size="14" fill="{t["on_accent"]}">{escape(a["date"])} · newest on alenjoses.com</text>
 <g class="in">{title_svg}{desc_svg}</g>
 {tags}
-<text x="{W - 214}" y="{H - 24}" class="m" font-size="14" fill="{t["accent_ink"]}" text-decoration="underline">read it</text>
-<text class="arrow m" x="{W - 148}" y="{H - 24}" font-size="14" fill="{t["accent_ink"]}">→</text>
+<text x="{28 + text_w - 120 if image else W - 120}" y="{H - 43}" class="m" font-size="14" fill="{t["accent_ink"]}" text-decoration="underline">read it</text>
+<text class="arrow m" x="{28 + text_w - 54 if image else W - 54}" y="{H - 43}" font-size="14" fill="{t["accent_ink"]}">→</text>
+{picture}
 </svg>"""
 
 
@@ -101,8 +140,9 @@ def main() -> int:
         print("The feed had no articles; leaving everything as it is.")
         return 0
     top = found[0]
+    image = cover(top["link"])
     for mode, theme in THEMES.items():
-        (HERE / "svg" / f"featured-{mode}.svg").write_text(featured_svg(top, theme), "utf-8")
+        (HERE / "svg" / f"featured-{mode}.svg").write_text(featured_svg(top, theme, image), "utf-8")
 
     featured = (
         f'<a href="{top["link"]}"><picture>'
