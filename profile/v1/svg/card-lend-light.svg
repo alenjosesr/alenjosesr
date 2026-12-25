@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" role="img" aria-label="lend: your Mac's connection, VPN included, on your phone.">
+<style>text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace} .s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif} @keyframes go{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}} .flow{stroke-dasharray:6 6;animation:go .8s linear infinite}
+      @keyframes ride{0%{transform:translate(0,0)}45%{transform:translate(0,58px)}100%{transform:translate(0,120px)}} .pkt{animation:ride 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<rect x="1" y="1" width="438" height="218" rx="12" fill="#ffffff" stroke="#c8cec4" stroke-width="2"/>
+<rect x="1" y="14" width="4" height="192" fill="#b6ff4a"/>
+<text class="s" x="26" y="48" font-weight="700" font-size="24" fill="#0f1210">lend</text>
+<text x="26" y="72" font-size="13" fill="#2f6b00">Python · Apache-2.0</text>
+<text class="s" x="26" y="104" font-size="15" fill="#1d231f">Your Mac's connection, VPN</text><text class="s" x="26" y="126" font-size="15" fill="#1d231f">included, on your phone.</text><text class="s" x="26" y="148" font-size="15" fill="#1d231f">Scan a code, check two</text><text class="s" x="26" y="170" font-size="15" fill="#1d231f">words.</text>
+<g transform="translate(286 0)">
+      <rect x="10" y="26" width="34" height="56" rx="8" fill="#eceee6" stroke="#0f1210" stroke-width="2"/><rect x="21" y="31" width="12" height="3" rx="1.5" fill="#0f1210"/>
+      <text x="56" y="58" font-size="13" fill="#0f1210">phone</text>
+      <path class="flow" d="M27 86 V112" stroke="#2f6b00" stroke-width="2.5"/>
+      <rect x="0" y="116" width="54" height="34" rx="4" fill="#eceee6" stroke="#0f1210" stroke-width="2"/><rect x="-6" y="150" width="66" height="5" rx="2" fill="#0f1210"/>
+      <text x="66" y="138" font-size="13" fill="#0f1210">your Mac</text>
+      <path class="flow" d="M27 158 V176" stroke="#2f6b00" stroke-width="2.5"/>
+      <rect x="0" y="178" width="76" height="28" rx="4" fill="#b6ff4a"/><text x="38" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0c0b">VPN</text>
+      <circle class="pkt" cx="27" cy="54" r="5" fill="#2f6b00"/></g>
+</svg>

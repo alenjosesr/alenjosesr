@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70" role="img" aria-label="Thanks for stopping by.">
+<style>text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:16px} @keyframes blink{50%{opacity:0}} .cursor{animation:blink 1s step-end infinite}
+@media (prefers-reduced-motion: reduce){.cursor{animation:none}}</style>
+<text x="300" y="40" fill="#4c564e"><tspan fill="#2f6b00">$</tspan> echo "thanks for stopping by"</text>
+<rect class="cursor" x="602" y="26" width="10" height="18" fill="#b6ff4a"/>
+</svg>

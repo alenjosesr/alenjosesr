@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" role="img" aria-label="mcp-gateway: one address for all your MCP servers. A changed tool stays hidden until a person approves it.">
+<style>text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace} .s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif} @keyframes held{0%,45%{opacity:1}50%,100%{opacity:0}} @keyframes ok{0%,45%{opacity:0}55%,95%{opacity:1}100%{opacity:0}}
+      @keyframes tick{0%,45%{transform:scale(0)}55%,100%{transform:scale(1)}}
+      .held{animation:held 5s infinite} .ok{opacity:0;animation:ok 5s infinite} .tick{transform-box:fill-box;transform-origin:center;animation:tick 5s infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<rect x="1" y="1" width="438" height="218" rx="12" fill="#0d110f" stroke="#26302a" stroke-width="2"/>
+<rect x="1" y="14" width="4" height="192" fill="#b6ff4a"/>
+<text class="s" x="26" y="48" font-weight="700" font-size="24" fill="#f2f5ec">mcp-gateway</text>
+<text x="26" y="72" font-size="13" fill="#b6ff4a">Python · Apache-2.0</text>
+<text class="s" x="26" y="104" font-size="15" fill="#d7dccf">One address for all your MCP</text><text class="s" x="26" y="126" font-size="15" fill="#d7dccf">servers. A changed tool stays</text><text class="s" x="26" y="148" font-size="15" fill="#d7dccf">hidden until a person</text><text class="s" x="26" y="170" font-size="15" fill="#d7dccf">approves it.</text>
+<g transform="translate(286 0)">
+      <rect x="0" y="40" width="136" height="44" rx="8" fill="#121813" stroke="#26302a" stroke-width="1.5"/>
+      <text x="68" y="60" text-anchor="middle" font-size="12" fill="#8f9b90">tool changed</text>
+      <text x="68" y="76" text-anchor="middle" font-size="13" fill="#f2f5ec">send_ticket</text>
+      <path d="M68 88 V116" stroke="#26302a" stroke-width="2" stroke-dasharray="4 4"/>
+      <g class="held"><rect x="8" y="120" width="120" height="30" rx="15" fill="none" stroke="#ffb547" stroke-width="1.5"/><text x="68" y="140" text-anchor="middle" font-size="13" fill="#ffb547">held for review</text></g>
+      <g class="ok"><rect x="8" y="120" width="120" height="30" rx="15" fill="#b6ff4a" stroke="#b6ff4a" stroke-width="1.5"/><text x="68" y="140" text-anchor="middle" font-size="13" fill="#0a0c0b">approved</text></g>
+      <circle class="tick" cx="68" cy="178" r="14" fill="none" stroke="#b6ff4a" stroke-width="2.5"/>
+      <path class="tick" d="M61 178 l5 5 l9 -10" fill="none" stroke="#b6ff4a" stroke-width="2.5" stroke-linecap="round"/></g>
+</svg>
