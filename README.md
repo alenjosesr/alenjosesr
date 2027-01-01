@@ -53,10 +53,11 @@
 </picture>
 
 <!-- FEATURED:START -->
-<a href="https://alenjoses.com/blog/phone-on-your-macs-vpn/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/svg/featured-dark.svg?v=49b1d8811b"><img src="profile/svg/featured-light.svg?v=49b1d8811b" width="100%" alt="Featured article: Your phone can use your Mac&#x27;s VPN"></picture></a>
+<a href="https://alenjoses.com/blog/how-to-make-videos-with-claude/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/svg/featured-dark.svg?v=b28061cf54"><img src="profile/svg/featured-light.svg?v=b28061cf54" width="100%" alt="Featured article: How to make videos with Claude"></picture></a>
 <!-- FEATURED:END -->
 
 <!-- WRITING:START -->
+- [Your phone can use your Mac's VPN](https://alenjoses.com/blog/phone-on-your-macs-vpn/) · <sub>Dec 25, 2026</sub>
 - [A test that passes on the old code proves nothing](https://alenjoses.com/blog/tests-that-prove-nothing/) · <sub>Dec 22, 2026</sub>
 - [Register each MCP server once, not in every app](https://alenjoses.com/blog/mcp-registry-and-gateway/) · <sub>Dec 17, 2026</sub>
 - [Do the task once by hand, then make it a skill](https://alenjoses.com/blog/do-it-once-then-make-it-a-skill/) · <sub>Dec 15, 2026</sub>
